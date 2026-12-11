@@ -29,17 +29,18 @@ npm install
 npm run dev       # http://localhost:3000
 npm run build     # static export to ./out; run before pushing
 npm run preview   # serve ./out
-npm test          # unit tests (Vitest), also run by deploy.yml before building
+npm run typecheck # tsc --noEmit (the "lint" job in ci.yml)
+npm test          # unit tests (Vitest), the "test" job in ci.yml
 npm run test:watch
 ```
 
-There is no linter. `npm run build` also type-checks.
+There is no ESLint. `npm run typecheck` is the lint step; `npm run build` also type-checks.
 
 ## Tests
 
 - Tests live in `tests/*.test.ts` and run in Node (`vitest.config.mts`, with the same `@/` alias as tsconfig). They cover pure logic, not React rendering.
 - Keep logic out of components so it can be tested: the email composer is `lib/enquiry.ts`, and the FM maths is `lib/fm.ts`. Components only wire them to the DOM.
-- `tests/site.test.ts` and `tests/events.test.ts` also check content: the founder photo file exists, team names and initials are unique, event ids are unique, dates are valid. A content edit that breaks these fails the deploy.
+- `tests/site.test.ts` and `tests/events.test.ts` also check content: the founder photo file exists, team names and initials are unique, event ids are unique, dates are valid. A content edit that breaks these fails CI and blocks the deploy.
 - When you change behaviour in `lib/`, update or add a test. Run `npm test` and `npm run build` before pushing.
 
 ## Rules
@@ -54,4 +55,4 @@ There is no linter. `npm run build` also type-checks.
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: `npm ci`, then `npm run build`, then it uploads `out/` to Pages. Work on a feature branch and open a PR.
+Every PR runs `.github/workflows/ci.yml` (jobs: `lint` = type-check, `test` = Vitest). Pushing to `main` runs `.github/workflows/deploy.yml`, the only deploy workflow: it calls `ci.yml`, and only if that passes does it `npm ci`, `npm run build` and publish `out/` to Pages. Work on a feature branch and open a PR.
