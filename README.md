@@ -21,6 +21,7 @@ npm run preview    # serve ./out locally
 ## Test
 
 ```bash
+npm run typecheck  # type-check with tsc (CI lint job)
 npm test           # run the unit tests once (Vitest)
 npm run test:watch # re-run on file changes
 ```
@@ -76,5 +77,5 @@ CLAUDE.md / AGENTS.md      instructions for AI coding agents
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `./out`.
+Pull requests run `.github/workflows/ci.yml` (type-check and tests). Pushing to `main` runs `.github/workflows/deploy.yml`, which runs the same checks and then builds and publishes `./out`.
 In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
