@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const title = "Event Archive — FREKVNCY";
+const title = "FREKVNCY — Find Your Frequency";
 const description =
-  "The FREKVNCY event archive — gatherings from Lucknow's independent offline social community for music, culture and real human connection.";
+  "FREKVNCY — an independent offline social community in Lucknow for music, culture, creative experiences and real human connection. Explore the event archive.";
 
 export const metadata: Metadata = {
   // Absolute base for og:image / og:url, which link previews require.
