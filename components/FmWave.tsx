@@ -19,7 +19,9 @@ const PURPLE = "#873cff";
 const BETA_MIN = 0.5;
 const BETA_MAX = 9;
 const BETA_DEFAULT = 4;
-const WIDE = 760; // matches the CSS breakpoint
+// Same query as the `.hero` padding rule in globals.css (viewport width incl.
+// scrollbar), so the canvas layout always agrees with the space CSS reserves.
+const NARROW_QUERY = "(max-width: 1000px)";
 
 export default function FmWave() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -31,6 +33,7 @@ export default function FmWave() {
     if (!canvas || !ctx || !hero) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const narrow = window.matchMedia(NARROW_QUERY);
     const TAU = Math.PI * 2;
     let w = 0;
     let h = 0;
@@ -80,7 +83,7 @@ export default function FmWave() {
 
       // Region: right half on wide screens (on the sunburst, below the
       // headline's first line), the reserved strip at the bottom otherwise.
-      const wide = w >= WIDE;
+      const wide = !narrow.matches;
       const x0 = Math.round(wide ? w * 0.53 : w * 0.06);
       const x1 = Math.round(wide ? w * 0.95 : w * 0.94);
       const y0 = wide ? h * 0.42 : h - 236;
@@ -192,6 +195,7 @@ export default function FmWave() {
     });
     io.observe(hero);
     reduced.addEventListener("change", start);
+    narrow.addEventListener("change", resize);
     hero.addEventListener("pointermove", onPointer);
     hero.addEventListener("pointerdown", onPointer);
 
@@ -203,6 +207,7 @@ export default function FmWave() {
       ro.disconnect();
       io.disconnect();
       reduced.removeEventListener("change", start);
+      narrow.removeEventListener("change", resize);
       hero.removeEventListener("pointermove", onPointer);
       hero.removeEventListener("pointerdown", onPointer);
     };
