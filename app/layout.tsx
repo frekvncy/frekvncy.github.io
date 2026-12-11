@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const title = "FREKVNCY — Find Your Frequency";
+const title = "FREKVNCY — Find Your FREKVNCY";
 const description =
   "FREKVNCY — an independent offline social community in Lucknow for music, culture, creative experiences and real human connection. Explore the event archive.";
 

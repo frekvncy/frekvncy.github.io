@@ -4,9 +4,8 @@
 
 **Mugdha Roy**, Founder & Community Director, Lucknow, India
 
-- **Portrait:** `assets/mugdha-roy-founder.jpg`. Caption: *MUGDHA ROY / THE PERSON BEHIND THE FREQUENCY*. Alt text: *Mugdha Roy, founder of FREKVNCY*.
-  > The image file is **not in the repo yet**. For the Next.js site, put it in `public/founder/` and set `founder.photo` in `lib/site.ts` (e.g. `"/founder/mugdha-roy.jpg"`). The portrait shows only once that is set.
-- **Section heading:** THE PERSON BEHIND THE FREQUENCY.
+- **Portrait:** `public/founder/mugdha-roy.jpeg` (set as `founder.photo` in `lib/site.ts`). Caption: *MUGDHA ROY / THE PERSON BEHIND THE FREKVNCY*. Alt text: *Mugdha Roy, founder of FREKVNCY*. To replace it, overwrite the file, or change the path in `lib/site.ts`.
+- **Section heading:** THE PERSON BEHIND THE FREKVNCY.
 
 ### Founder's note
 

@@ -1,51 +1,57 @@
 # Page content
 
-Copy from `index.html`, section by section, in page order. Anchors are shown as `#id`.
+The site's copy, section by section, in page order. Anchors are shown as `#id`. Copy lives in `lib/site.ts` unless noted otherwise.
 
-## On the deployed Next.js site
+## Head (`app/layout.tsx`)
 
-| # | Section | Anchor | Copy source |
+- **Title:** FREKVNCY — Find Your FREKVNCY
+- **Description:** FREKVNCY — an independent offline social community in Lucknow for music, culture, creative experiences and real human connection. Explore the event archive.
+- **Share image:** `app/opengraph-image.png`, with alt text in `app/opengraph-image.alt.txt`
+
+## Sections
+
+| # | Section | Anchor | Source |
 | --- | --- | --- | --- |
-| — | Hero ("Find your Freq.") + ticker | `#` | `app/page.tsx`, `lib/site.ts` `ticker` |
+| — | Hero (with FM signal art) + ticker | `#` | `app/page.tsx`, `signal`, `ticker` |
 | 01 | The case files: Event archive | `#archive` | `lib/events.ts` |
-| 02 | The idea: Not built for the algorithm | `#about` | `lib/site.ts` `about` |
-| 03 | A note from the founder | `#founder` | `lib/site.ts` `founder` |
-| 04 | The people making it happen | `#team` | `lib/site.ts` `team` |
-| 05 | Open to good ideas: collaboration form | `#collaborate` | `lib/site.ts` `collab`, `components/CollabForm.tsx` |
-| 06 | Say hello | `#contact` | `lib/site.ts` `site` |
+| 02 | The idea | `#about` | `about` |
+| 03 | A note from the founder | `#founder` | `founder` |
+| 04 | The people making it happen | `#team` | `team` |
+| 05 | Open to good ideas | `#collaborate` | `collab`, `components/CollabForm.tsx` |
+| 06 | Say hello | `#contact` | `site` |
 
-The hero keeps the archive's own copy ("THE EVENT ARCHIVE / VOL. 01", "Every gathering has a story…"). The Memory bank and Gallery sections, and the Event Studio, are not on the Next.js site yet because they are placeholders.
+## Header
 
-Page title: **FREKVNCY — Find Your Frequency** (`app/layout.tsx`).
+Logo `FREKVNCY`. Links: Home · Archive · About · Founder · Team · Collaborate · Contact.
 
----
+## Hero
 
-## `index.html` copy
+- **Eyebrow:** THE EVENT ARCHIVE / VOL. 01 · LUCKNOW, INDIA
+- **Headline:** FIND YOUR / FREK.
+- **Text:** Every gathering has a story. Explore the nights, the music, the people and the unexpected connections that make FREKVNCY what it is. Less screen time. More life happening.
+- **Button:** EXPLORE THE ARCHIVE ↗
 
-## Head
+### FM signal (hero art)
 
-- **Title:** FREKVNCY — Find Your Frequency
-- **Meta description:** FREKVNCY — an independent offline social community for music, culture, creative experiences and real human connection.
-- **Theme colour:** `#070912`
+A frequency-modulation diagram drawn into the hero art (`signal` in `lib/site.ts`):
 
-## Header / navigation
+- **Rows:** 01 / MESSAGE — The people · 02 / CARRIER — The music · 03 / FM SIGNAL — The night
+- **Readout:** β = 4.0 · SLIDE ACROSS TO MODULATE
+- **Alt text (screen readers):** Animated frequency-modulation diagram: a slow message wave (the people), a fast carrier wave (the music), and the lime FM signal (the night), whose waves bunch together wherever the message peaks.
 
-Logo `FREKVNCY` → `#home`. Links: HOME · ABOUT · EVENTS · MEMORIES · GALLERY · FOUNDER · TEAM · COLLABORATE · CONTACT. Button: **EXPLORE EVENTS ↗** → `#events`. Below 900px the links collapse behind a **MENU** button.
+## Ticker
 
-## Hero — `#home`
+PEOPLE OVER SCREENS / MUSIC WITHOUT BOUNDARIES / STRANGERS TO STORIES / CREATIVE FREEDOM / THE CITY IS BETTER OFFLINE
 
-- **Kicker:** INDEPENDENT OFFLINE SOCIAL COMMUNITY · LUCKNOW, INDIA
-- **Headline:** FIND YOUR / PEOPLE. (outlined) / FEEL THE FREQ. (accent)
-- **Description:** A culture built around music, alternative experiences, creative expression and genuine human connection. Less screen time. More life happening.
-- **Buttons:** DISCOVER EXPERIENCES ↗ (`#events`) · WHAT IS FREKVNCY? (`#about`)
-- **Side note:** NOT ANOTHER CLUB. / NOT ANOTHER SCROLL. / JUST REAL LIFE, IN REAL TIME.
-- **Scroll cue:** SCROLL TO TUNE IN ↓
+## 01 / The case files — `#archive`
 
-## Marquee
+- **Heading:** EVENT ARCHIVE.
+- **Intro:** House parties, underground sounds, creative sessions and community-led experiences. Filter by upcoming or past, then select an event to open its case file.
+- **Empty state:** No events in this section just yet. Keep an eye on this space.
+- **Dialog, no photos:** Photographs and recaps from this night will be added here.
+- Events: see [events.md](events.md).
 
-PEOPLE OVER SCREENS · MUSIC WITHOUT BOUNDARIES · STRANGERS TO STORIES · CREATIVE FREEDOM · THE CITY IS BETTER OFFLINE (repeated, scrolling)
-
-## 01 / The idea — `#about`
+## 02 / The idea — `#about`
 
 - **Heading:** NOT BUILT FOR THE ALGORITHM.
 - **Intro:** FREKVNCY is an independent offline social community creating spaces for people to meet beyond the usual nightlife routine.
@@ -58,46 +64,19 @@ PEOPLE OVER SCREENS · MUSIC WITHOUT BOUNDARIES · STRANGERS TO STORIES · CREAT
   > We care about the energy in a room, the conversations that happen unexpectedly and the feeling of finding your people. We're building a culture, not just filling a venue.
 - **Values:** Real connection (people first) · Open culture (music & creativity) · Offline energy (experience it IRL)
 
-## Visual band
+## 03 / A note from the founder — `#founder`
 
-MAKE SPACE. / MAKE MEMORIES.
+- **Heading:** THE PERSON BEHIND THE FREKVNCY.
+- Portrait, note and quote: see [people.md](people.md#founder).
 
-## 02 / What's happening — `#events`
+## 04 / The people making it happen — `#team`
 
-- **Heading:** THE NEXT TRANSMISSION.
-- **Intro:** Discover upcoming gatherings, explore the details and find the experience that feels like your kind of night. New events will appear here as they're added.
-- **Filters:** ALL EVENTS · UPCOMING · PAST EVENTS
-- **Empty state:** No events in this section just yet. Keep an eye on this space.
-- Event cards: see [events.md](events.md).
-
-## 03 / The memory bank — `#memories`
-
-- **Heading:** GOOD NIGHTS. BETTER STORIES.
-- **Intro:** Not just a list of events. A living archive of the people, moments, sounds and little details that make every gathering its own thing.
-- **Panels (placeholders):** 01 The people / the connections · 02 The sound / the selectors · 03 The night / the energy · 04 The details / the art · 05 The afterglow / the stories
-- **Note:** Add event photographs, videos and recaps through your event content workflow. These visual panels are editable design placeholders.
-
-## 04 / The visual frequency — `#gallery`
-
-- **Heading:** THE SCENES WE CREATE.
-- **Intro:** A visual diary of the FREKVNCY universe—music, people, art, spaces and everything in between.
-- **Frames (placeholders):** 01 Community / in real life · 02 House / techno / sound · 03 Creative expression · 04 Unexpected connections · 05 The city after dark
-- **Note:** Replace these art-directed placeholders with approved event images and video clips as your archive grows.
-
-## 05 / A note from the founder — `#founder`
-
-See [people.md](people.md#founder).
-
-## 06 / The people making it happen — `#team`
-
-- **Heading:** A SMALL TEAM. BIG FREQUENCY.
+- **Heading:** A SMALL TEAM. BIG FREKVNCY.
 - **Intro:** Different strengths, one shared idea: building a community that feels better experienced offline.
 - Team cards: see [people.md](people.md#team).
 - **Footnote:** BUILT BY PEOPLE. POWERED BY CONNECTION.
 
-## 06 / Open to good ideas — `#collaborate`
-
-> In `index.html` the eyebrow repeats "06". The Next.js site numbers its sections 01–06 in order.
+## 05 / Open to good ideas — `#collaborate`
 
 - **Heading:** LET'S CREATE THE NEXT THING.
 - **Intro:** Have a brand that belongs in our world? Want to sponsor an experience, play a set, bring a venue into the mix or build something unexpected together? Choose a category and tell us about it. The FREKVNCY team would love to hear from you.
@@ -109,12 +88,28 @@ See [people.md](people.md#founder).
   - Submit: SEND TO FREKVNCY ↗
   - How submission works: see [configuration.md](configuration.md#collaboration-form).
 
-## 07 / Say hello — `#contact`
+## 06 / Say hello — `#contact`
 
 - **Heading:** STAY IN THE LOOP.
 - **Text:** General questions, event enquiries or just a note—our inbox is open.
-- **Details:** FREKVNCY · LUCKNOW, INDIA · Official email `frequency@gmail.com` · Instagram link
+- **Details:** FREKVNCY · LUCKNOW, INDIA · `frekvncy@gmail.com` · Instagram (shown once the URL is set)
 
 ## Footer
 
-FREKVNCY · THE CITY IS BETTER OFFLINE. · © 2026 FREKVNCY · LUCKNOW, INDIA
+FREKVNCY · The city is better offline · © 2026 FREKVNCY · Lucknow, India · email · BACK TO TOP ↑
+
+---
+
+## Unused copy
+
+Approved lines from the earlier one-page design that aren't on the site yet. Use them in new sections, social posts or event pages.
+
+- **Alternative hero:** FIND YOUR PEOPLE. FEEL THE FREK. / "A culture built around music, alternative experiences, creative expression and genuine human connection." / Kicker: INDEPENDENT OFFLINE SOCIAL COMMUNITY · LUCKNOW, INDIA
+- **Hero side note:** NOT ANOTHER CLUB. NOT ANOTHER SCROLL. JUST REAL LIFE, IN REAL TIME.
+- **Scroll cue:** SCROLL TO TUNE IN ↓
+- **Visual band:** MAKE SPACE. MAKE MEMORIES.
+- **Events heading:** THE NEXT TRANSMISSION. / "Discover upcoming gatherings, explore the details and find the experience that feels like your kind of night."
+- **Memory bank:** GOOD NIGHTS. BETTER STORIES. / "Not just a list of events. A living archive of the people, moments, sounds and little details that make every gathering its own thing." / Panels: The people / the connections · The sound / the selectors · The night / the energy · The details / the art · The afterglow / the stories
+- **Gallery:** THE SCENES WE CREATE. (eyebrow: THE VISUAL FREKVNCY) / "A visual diary of the FREKVNCY universe—music, people, art, spaces and everything in between." / Frames: Community / in real life · House / techno / sound · Creative expression · Unexpected connections · The city after dark
+
+The Memory bank and Gallery need real photos before they can go on the site.

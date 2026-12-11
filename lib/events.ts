@@ -23,7 +23,7 @@ export interface FrekvncyEvent {
 /** Edit this list to add, change or remove events. */
 export const events: FrekvncyEvent[] = [
   {
-    id: "freq-diwali-2026",
+    id: "frek-diwali-2026",
     title: "Diwali House Party",
     date: "2026-11-07",
     time: "Evening",
@@ -35,7 +35,7 @@ export const events: FrekvncyEvent[] = [
       "A private festive gathering for music, conversations, games and unexpected connections.",
   },
   {
-    id: "freq-thxgiving-2026",
+    id: "frek-thxgiving-2026",
     title: "THXGIVING '26",
     date: "2026-11-21",
     time: "7 PM onwards",

@@ -30,11 +30,12 @@ app/
   opengraph-image.png      link-preview image (1200×630) + .alt.txt
 components/
   EventArchive.tsx         event filters, cards and detail dialog
+  FmWave.tsx               animated frequency-modulation art in the hero
   CollabForm.tsx           collaboration enquiry form
 lib/
   site.ts                  site copy, founder, team, contact email, Instagram, form endpoint
   events.ts                event data
-index.html                 standalone one-page design (not deployed, see below)
+public/founder/            founder portrait
 docs/                      content, brand, people, events and configuration notes
 DESIGN.md                  visual design system
 CLAUDE.md / AGENTS.md      instructions for AI coding agents
@@ -45,13 +46,9 @@ CLAUDE.md / AGENTS.md      instructions for AI coding agents
 - **Events:** `lib/events.ts`. Put event photos in `public/events/` and reference them as `/events/photo.jpg` (`image` for the cover, `images` for the gallery). The field reference is in [docs/events.md](docs/events.md).
 - **Copy, founder, team, contact details:** `lib/site.ts`. Section layout is in `app/page.tsx`. The approved copy is in [docs/](docs/README.md).
 - **Instagram / form endpoint:** set `instagramUrl` and `formEndpoint` in `lib/site.ts`. Both are hidden or fall back to email while empty.
-- **Founder photo:** add it to `public/founder/` and set `founder.photo` in `lib/site.ts`.
+- **Founder photo:** `public/founder/mugdha-roy.jpeg`; the path is `founder.photo` in `lib/site.ts`.
 - **Styles:** `app/globals.css`. See [DESIGN.md](DESIGN.md).
 - **Share preview / favicon:** replace `app/opengraph-image.png` (1200×630) and `app/icon.svg`. The title and description are in `app/layout.tsx`.
-
-## `index.html`
-
-`index.html` at the repo root is the original single-page design (cyberpunk style), and the source the docs were written from. Its content (about, founder, team, collaboration, contact) is now on the Next.js site. It is plain HTML/CSS/JS, is **not** part of the Next.js build and is not deployed. Remaining open items are in [docs/configuration.md](docs/configuration.md#open-items-before-launch).
 
 ## Docs
 

@@ -2,7 +2,8 @@
 
 ## Identity
 
-- **Name:** FREKVNCY, always in capitals. In the logo the **N** is highlighted: `FREKV<b>N</b>CY`.
+- **Name:** FREKVNCY, always in capitals.
+- **Email:** frekvncy@gmail.com
 - **What it is:** an independent offline social community in **Lucknow, India**.
 - **Focus:** music, alternative experiences, creative expression and genuine human connection.
 - **Formats:** house parties, underground sounds (house / techno), creative sessions and community-led experiences.
@@ -13,23 +14,27 @@
 
 | Line | Where |
 | --- | --- |
-| FIND YOUR PEOPLE. FEEL THE FREQ. | Hero headline |
-| Find Your Frequency | Page title |
-| Less screen time. More life happening. | Hero description |
-| Not another club. Not another scroll. Just real life, in real time. | Hero side note |
-| Scroll to tune in ↓ | Scroll cue |
+| Find Your FREKVNCY | Page title |
+| Find your Frek. | Hero headline |
+| Less screen time. More life happening. | Hero text |
 | Not built for the algorithm. | About heading |
 | We're here for the people you haven't met yet. | About statement |
-| Make space. Make memories. | Visual band |
-| The next transmission. | Events heading |
-| Good nights. Better stories. | Memories heading |
-| A small team. Big frequency. | Team heading |
+| The person behind the FREKVNCY. | Founder heading |
+| A small team. Big FREKVNCY. | Team heading |
 | Built by people. Powered by connection. | Team footnote |
-| The city is better offline. | Footer |
+| Let's create the next thing. | Collaborate heading |
+| Stay in the loop. | Contact heading |
+| The city is better offline. | Ticker, footer |
+| Find your people. Feel the frek. | Unused (alternative hero) |
+| Not another club. Not another scroll. Just real life, in real time. | Unused |
+| Scroll to tune in ↓ | Unused |
+| Make space. Make memories. | Unused |
+| The next transmission. | Unused (events heading) |
+| Good nights. Better stories. | Unused (memory bank) |
 
-### Marquee / ticker phrases
+### Ticker phrases
 
-`✳ PEOPLE OVER SCREENS` · `✳ MUSIC WITHOUT BOUNDARIES` · `✳ STRANGERS TO STORIES` · `✳ CREATIVE FREEDOM` · `✳ THE CITY IS BETTER OFFLINE`
+PEOPLE OVER SCREENS · MUSIC WITHOUT BOUNDARIES · STRANGERS TO STORIES · CREATIVE FREEDOM · THE CITY IS BETTER OFFLINE (`ticker` in `lib/site.ts`)
 
 ## Values
 
@@ -43,6 +48,6 @@
 
 - Warm, direct and a little rebellious. It speaks to curious people, not "partygoers".
 - Short lines that land: headlines in capitals, two-beat structure ("Good nights. Better stories.").
-- Radio and frequency wordplay: *transmission*, *tune in*, *frequency*, *signal*.
+- Radio and FREKVNCY wordplay: *transmission*, *tune in*, *FREKVNCY*, *signal*.
 - Avoid hype words and nightlife clichés. The point is people, conversations and energy in the room.
 - Body copy is in sentence case. Eyebrows, labels and buttons are in uppercase.

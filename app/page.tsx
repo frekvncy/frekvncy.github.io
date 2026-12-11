@@ -1,5 +1,6 @@
 import CollabForm from "@/components/CollabForm";
 import EventArchive from "@/components/EventArchive";
+import FmWave from "@/components/FmWave";
 import { about, collab, founder, site, team, ticker } from "@/lib/site";
 
 const tickerText = `★ ${[...ticker, ...ticker].join(" / ")} ★`;
@@ -28,10 +29,11 @@ export default function Home() {
 
       <main>
         <section className="hero">
+          <FmWave />
           <div>
             <div className="eyebrow">THE EVENT ARCHIVE / VOL. 01 · LUCKNOW, INDIA</div>
             <h1>
-              Find your<span>Freq.</span>
+              Find your<span>Frek.</span>
             </h1>
             <p>
               Every gathering has a story. Explore the nights, the music, the people and the
@@ -47,6 +49,7 @@ export default function Home() {
         <div className="ticker" aria-hidden="true">
           {tickerText}
         </div>
+
 
         <section className="section" id="archive">
           <div className="eyebrow">01 / THE CASE FILES</div>
@@ -91,11 +94,14 @@ export default function Home() {
           <div>
             <div className="eyebrow">03 / A NOTE FROM THE FOUNDER</div>
             <h2>
-              The person behind the <span>frequency.</span>
+              The person behind the <span>FREKVNCY.</span>
             </h2>
             {founder.photo && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="portrait" src={founder.photo} alt={`${founder.name}, founder of FREKVNCY`} />
+              <figure className="portrait">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={founder.photo} alt={`${founder.name}, founder of FREKVNCY`} />
+                <figcaption>{founder.name.toUpperCase()} / THE PERSON BEHIND THE FREKVNCY</figcaption>
+              </figure>
             )}
             <p className="meta">
               {founder.name} · {founder.role} · {site.location}
@@ -116,7 +122,7 @@ export default function Home() {
           <h2>
             A small team.
             <br />
-            <span style={{ color: "#c6ff32" }}>Big frequency.</span>
+            <span style={{ color: "#c6ff32" }}>Big FREKVNCY.</span>
           </h2>
           <p className="muted">
             Different strengths, one shared idea: building a community that feels better experienced

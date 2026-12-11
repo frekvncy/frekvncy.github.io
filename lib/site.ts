@@ -6,7 +6,7 @@
 export const site = {
   name: "FREKVNCY",
   location: "Lucknow, India",
-  contactEmail: "frequency@gmail.com",
+  contactEmail: "frekvncy@gmail.com",
   /** Leave empty until the real profile URL is known; the link is hidden while empty. */
   instagramUrl: "",
   /** Optional form service URL that accepts JSON POSTs. Empty → enquiries open the visitor's email app. */
@@ -40,8 +40,8 @@ export const about = {
 export const founder = {
   name: "Mugdha Roy",
   role: "Founder & Community Director",
-  /** Set to e.g. "/founder/mugdha-roy.jpg" once the photo is in public/. */
-  photo: "",
+  /** Portrait in public/; empty hides it. */
+  photo: "/founder/mugdha-roy.jpeg",
   note: [
     "FREKVNCY started with a simple thought: what if meeting new people didn't have to mean going to another ordinary club or scrolling through another social platform?",
     "What if we could create something different? A space where people could meet organically, discover underground music, explore creative experiences and become part of something bigger.",
@@ -97,4 +97,15 @@ export const collab = {
     "Community / volunteer",
     "Other",
   ],
+};
+
+/** Frequency-modulation art in the hero (components/FmWave.tsx). */
+export const signal = {
+  hint: "Slide across to modulate",
+  rows: [
+    { label: "MESSAGE", meaning: "The people" },
+    { label: "CARRIER", meaning: "The music" },
+    { label: "FM SIGNAL", meaning: "The night" },
+  ],
+  alt: "Animated frequency-modulation diagram: a slow message wave (the people), a fast carrier wave (the music), and the lime FM signal (the night), whose waves bunch together wherever the message peaks.",
 };

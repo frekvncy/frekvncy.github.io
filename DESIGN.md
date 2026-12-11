@@ -1,110 +1,87 @@
 # FREKVNCY design
 
-The visual system of the one-page design in `index.html`: dark, neon, a "cyberpunk" take on a radio frequency. The deployed Next.js archive uses a different style, summarised at the end ([Event Archive style](#event-archive-style-nextjs-app)).
+The visual system of the site (`app/globals.css`): a loud, zine-like, **brutalist poster** look. Think a gig flyer more than a club website.
 
 ## Principles
 
-- **Night-time, not nightclub.** Deep navy-black backgrounds with soft glows. It should feel like a signal in the dark rather than a strobe.
-- **Signal and frequency.** Rings, orbs, grids, particles and scrolling tickers suggest radio waves and transmission.
-- **Big type, small labels.** Huge, tightly-tracked display headlines paired with tiny, widely-spaced monospace labels.
-- **One warm break.** The Founder section switches to a light background, the only light section on the page, to mark the personal note.
-- **Calm motion.** Slow floating, spinning and fading. Everything turns off under `prefers-reduced-motion`.
+- **Poster, not template.** Heavy uppercase type, hard edges, offset shadows and slight rotations, as if it were cut out and pasted down.
+- **Few colours, used at full strength.** Dark ink, cream paper, and three loud accents. No gradients for decoration except the halftone and sunburst textures.
+- **Big type, small labels.** Huge, tightly tracked headlines paired with tiny, widely spaced uppercase labels (eyebrows).
+- **Sections change the paper.** Dark sections alternate with a lime About section and a cream Founder section, so each part of the story feels distinct.
+- **Calm motion.** Small hover lifts and tilts, plus the slow FM signal animation in the hero. Everything stops under `prefers-reduced-motion`.
 
 ## Colour
 
-The final palette comes from the "CYBERPUNK VISUAL PASS", which overrides the original variables.
-
-| Token | Value | Use |
+| Name | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#070912` | Page background, theme colour |
-| `--ink` | `#e8f7ff` | Main text |
-| `--muted` | `#8b9bb5` | Secondary text |
-| `--orange` | `#00eaff` | **Cyan.** Primary accent: buttons, eyebrows, links, borders |
-| `--lime` | `#c6ff00` | **Lime.** Secondary accent: headline highlights, dates, status, logo "N" |
-| `--panel` | `#101629` | Panels (Event Studio) |
-| `--line` | `#70eaff35` | Hairline borders (cyan, about 20% opacity) |
-| magenta glow | `#d400ff` / `#bd24e8` / `#a020ff` | Ambient radial glows only, never text |
-| founder light | `#dce8f5` → `#c9d8ec` bg, `#10172b` text, `#5949c7` accent | Founder section |
+| Ink | `#101014` | Page background, borders, text on light sections |
+| Paper | `#f5f1e8` | Main text on dark; card and Founder backgrounds |
+| Lime | `#c6ff32` | Logo, eyebrows, primary button, active filters, links, About background |
+| Red | `#ff2948` | Hero sunburst, accent full stops, quote shadow |
+| Purple | `#873cff` | Ticker band, offset shadows on cards and buttons, Founder accent |
+| Muted | `#bcb9c1` | Secondary text on dark |
+| Hairline | `#ffffff35` / `#777` | Header rule, section dividers, input and chip borders |
 
-> The variable names are historical: `--orange` is cyan and `--lime` is lime. If you refactor, rename them `--accent` and `--accent-2`.
-
-Glows are colour shadows at low alpha, such as `0 0 14px #00eaff44` and `text-shadow: 0 0 22px #c6ff0030`. Keep them subtle.
+Event cards without a photo use the event's `color`, or cycle through `#ff2948 #c6ff32 #873cff #24c8ff #ffb83e #ff70ac` (`lib/events.ts`).
 
 ## Typography
 
-Fonts are loaded from Google Fonts.
+The site uses system fonts only (`Arial, Helvetica, sans-serif`): nothing to load, and it renders the same everywhere.
 
-| Role | Font | Typical setting |
-| --- | --- | --- |
-| Display (`--display`) | Space Grotesk 500–700 | Hero `600 clamp(68px,11vw,154px)/.82`, letter-spacing `-.09em`. Section h2 `600 clamp(42px,6vw,78px)/.93`, `-.07em` |
-| Body (`--body`) | DM Sans 400–700 | 13–16px, line-height 1.7–1.95 |
-| Labels (`--mono`) | DM Mono 400–500 | 9–11px, uppercase, letter-spacing `.1em–.2em` |
+| Role | Setting |
+| --- | --- |
+| Hero h1 | `clamp(76px,14vw,190px)`, weight 1000, line-height .76, letter-spacing `-.09em`, uppercase, 5px ink text-shadow. The second line is lime italic. |
+| Section h2 | `clamp(42px,7vw,90px)`, line-height .9, letter-spacing `-.07em`, uppercase |
+| Eyebrow | 12px, weight 900, letter-spacing 3px, lime. Pattern: `NN / SECTION NAME` |
+| Body | 14–20px, line-height 1.5–1.7 |
+| Meta / labels | 10–13px, weight 900, uppercase, letter-spacing 1–3px |
 
-- Headlines are uppercase, with very tight tracking and line-height below 1.
-- An **outlined word** uses `color: transparent; -webkit-text-stroke: 1px` (hero "PEOPLE.").
-- An **accent word** is the last key word of a heading in lime or cyan ("FREQ.", "ALGORITHM.", "STORIES.").
-- Eyebrows follow the pattern `NN / SECTION NAME`, in mono at 10px in the accent colour.
+- An **accent word** is the last key word of a heading, set in a contrasting colour, often italic ("FREK.", "FREKVNCY.", "BIG FREKVNCY.").
+- An **accent full stop**: headings end in a red (or lime) `.` ("EVENT ARCHIVE.").
 
 ## Layout
 
-- Container `.wrap`: `min(1200px, 100% - 48px)`, or `100% - 34px` on small screens.
-- Sections have `112px` vertical padding (`82px` on mobile).
-- `.section-top` puts the heading block on the left and a short intro paragraph (max 355px) on the right, aligned to the bottom.
-- Fixed header, 78px tall (68px on mobile), with a blurred translucent background.
-- Breakpoints: **900px** (nav collapses, two-column grids stack, event and team grids drop to 2 columns) and **580px** (single column, smaller type).
+- Sections have `70px 6%` padding (`48px` on small screens). The header is `20px 5%` with a hairline bottom border.
+- About, Founder and Collaborate are **two-column grids** that stack below 760px.
+- Event and team grids: 3 columns, then 2 below 760px, then 1 below 480px.
+- Below 760px the nav shows only Home, Archive, About and Contact; below 480px it also hides Home.
 
 ## Components
 
 | Component | Notes |
 | --- | --- |
-| **Button** `.btn` / `.pill` | Solid cyan, dark text, mono 11px uppercase, **corners clipped** with `clip-path`, cyan glow. Hover: transparent with cyan text. `.btn.secondary` is outlined. |
-| **Filter chip** `.filter` | Transparent, hairline border, mono 10px. Active or hover: cyan border and text. |
-| **Event card** | Navy gradient, cyan hairline border, min-height 355px, a glowing circle in the top-right corner. Date in lime mono at the top, title in display 32px, meta row at the bottom with the status in lime. Hover lifts it 7px and adds a cyan glow. |
-| **Team card** | Like the event card, with a big lime initial (72px) and a cyan ↗, plus a ring decoration. |
-| **Memory / gallery grid** | 3 columns × 2 rows (200px). The first tile spans two rows, and the tiles are gradient placeholders with a mono caption and number. On mobile it becomes 2 columns and the 5th tile is hidden. |
-| **Collab type row** | Bordered row with a mono label and a cyan ↗ on the right. |
-| **Inputs** | Square corners, dark fill `#080d1b`, cyan hairline. Focus: cyan border plus a 2px soft ring. |
-| **Marquee** | Cyan mono 11px with `✳` separators, scrolling left over 35s, with hairline borders above and below. |
+| **Primary button** `.cta` | Lime fill, ink text, weight 900, 5px purple offset shadow, rotated −2° |
+| **Filter chip** | Ink background, grey border, uppercase 13px. Active: lime fill, ink text |
+| **Event / team card** | Cream body, 3px ink border, 5px purple offset shadow. The top is a halftone sunburst in the accent colour (or a cover photo) with a big rotated initial and a small `FILE / 01` tag. Event cards lift and tilt −1° on hover. |
+| **Event dialog** | Native `<dialog>`, cream with a 4px ink border, 8px purple shadow, and a photo gallery in 2 columns |
+| **Ticker** | Purple band, white uppercase 16px, letter-spacing 3px, rotated −1° |
+| **Hero FM signal** | `components/FmWave.tsx`: a canvas behind the hero copy (`z-index:-1`, above the sunburst). Three stacked traces, each with an ink label tag such as `01 / MESSAGE — THE PEOPLE`. Message: ink 4px on wide screens, purple on narrow. Carrier: paper 2px. FM signal: lime 4px with a 4px hard offset shadow. **Wide (≥760px):** drawn straight onto the red sunburst, from 53–95% across and 42–93% down, below the headline's first line. **Narrow:** across the bottom of the hero (the hero gets 330px of bottom padding), inside an ink "scope" panel with a 3px paper border and 6px purple shadow. Pointer x anywhere in the hero sets the modulation index β (0.5–9), shown in a lime readout tag. The carrier bunches tightest where the message peaks (message = cos, FM phase = β·sin). Pauses off-screen; under reduced motion it draws a still frame that still responds to the pointer. |
+| **Values** | Three columns with a 3px ink top rule (on the lime About section) |
+| **Founder portrait** | 4:5 frame, 4px ink border, 8px purple shadow, −1.5° tilt, lime-on-ink caption tag |
+| **Quote** | Ink box with paper text, 6px red offset shadow, −1° tilt, lime uppercase citation |
+| **Collab type row** | Grey-bordered row, uppercase 13px, lime ↗ on the right |
+| **Inputs** | Square corners, ink fill, 2px grey border that turns lime on focus |
 
-## Background and effects
+## Background and texture
 
-- **Grid:** a 54px cyan line grid (`#52dfff0b`) fixed behind everything, fading out towards the bottom.
-- **Grain:** a fixed SVG noise overlay at 4.5% opacity.
-- **Particles:** a `<canvas>` with up to 65 slow pale-blue dots at 45% opacity.
-- **Hero orb:** a large radial-gradient sphere (white → cyan → violet → magenta) with two tilted elliptical rings that floats slowly (12s).
-- **Visual band:** spinning elliptical rings (30s) behind "MAKE SPACE. MAKE MEMORIES."
-- **Reveal on scroll:** `.reveal` fades and rises 24px when it enters the viewport.
-- **Pulse dot:** a lime dot with an expanding ring next to the hero kicker.
+- **Dot halftone:** a fixed 7px radial-dot pattern (`#ffffff18`) behind the whole page.
+- **Hero sunburst:** a red `repeating-conic-gradient`, skewed −14°, filling the right half of the hero. The FM signal traces are drawn on top of it.
+- **Card art:** a conic sunburst plus a 6px dot overlay on the accent colour.
+
+## Brand assets
+
+- `app/icon.svg`: lime italic "F" with a purple slash on ink (favicon)
+- `app/apple-icon.png`: 180×180, lime "F" on ink
+- `app/opengraph-image.png`: 1200×630 share card. "FIND YOUR FREK." on ink with the red slab and purple ticker, set in Arial Black. Replace it with any 1200×630 PNG.
 
 ## Accessibility
 
-- Decorative layers (canvas, marquee, orbs) are `aria-hidden` or carry no content.
-- The form status uses `aria-live="polite"`.
-- Reduced motion turns off animations and transitions.
-- Check contrast for `--muted` (`#8b9bb5`) text at 9–10px; it is the weakest pairing.
+- Decorative layers (ticker, textures) are `aria-hidden` or carry no content.
+- The filter buttons use `aria-pressed`. The dialog has a labelled close button and closes on a backdrop click.
+- Form fields have `aria-label`s, and the form status uses `aria-live="polite"`.
+- Reduced motion turns off smooth scrolling and transitions.
+- Check contrast of muted `#bcb9c1` text at small sizes.
 
-## Event Archive style (Next.js app)
+## Earlier direction (retired)
 
-The deployed archive (`app/globals.css`) is louder and more zine-like:
-
-| | `index.html` | Next.js archive |
-| --- | --- | --- |
-| Background | `#070912` + cyan grid | `#101014` + dot halftone |
-| Accents | cyan `#00eaff`, lime `#c6ff00` | lime `#c6ff32`, red `#ff2948`, purple `#873cff` |
-| Type | Space Grotesk / DM Sans / DM Mono | Arial / Helvetica, weight 900–1000 |
-| Cards | dark, glowing, hairline | cream `#f5f1e8`, thick black border, hard purple offset shadow, slight rotation |
-| Mood | neon, smooth | brutalist poster |
-
-Archive-style components for the sections ported from `index.html`:
-
-| Section | Treatment |
-| --- | --- |
-| About | Lime background, giant black headline, uppercase statement, values in three columns with a thick top rule |
-| Founder | Cream `#f5f1e8` background with a black top border, purple italic accent word, quote in a black box with a red offset shadow and −1° tilt |
-| Team | Same card as events: halftone sunburst header in lime / purple / red, big initials, cream body |
-| Collaborate | Outlined type rows with lime ↗; square dark inputs with grey borders that turn lime on focus; lime `.cta` button |
-| Contact | Large headline on the left, lime links aligned right (left on mobile) |
-
-Below 760px the nav shows only Home, Archive, About and Contact, and the two-column sections stack.
-
-The favicon and OG image (`app/icon.svg`, `app/opengraph-image.png`) follow the archive style. If the site moves to the `index.html` look, regenerate them in cyan and lime.
+The first one-page design (the removed `index.html`, which is still in git history) used a neon "cyberpunk" look: ink `#070912`, cyan `#00eaff` and lime `#c6ff00` with magenta glows; Space Grotesk / DM Sans / DM Mono; a cyan line grid, a glowing orb, particles and clipped-corner buttons. Its content now lives on the current site; the visual style was not carried over.
