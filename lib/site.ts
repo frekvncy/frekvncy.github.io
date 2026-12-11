@@ -1,6 +1,6 @@
 /**
- * Site-wide content and settings. Source of truth for copy is docs/ (brand.md,
- * content.md, people.md, configuration.md); keep the two in step.
+ * Site-wide content and settings. Source of truth for copy is docs/ (BRAND.md,
+ * CONTENT.md, PEOPLE.md, CONFIGURATION.md); keep the two in step.
  */
 
 export const site = {
@@ -9,8 +9,6 @@ export const site = {
   contactEmail: "frekvncy@gmail.com",
   /** Leave empty until the real profile URL is known; the link is hidden while empty. */
   instagramUrl: "",
-  /** Optional form service URL that accepts JSON POSTs. Empty → enquiries open the visitor's email app. */
-  formEndpoint: "",
   /** Site credit in the footer. */
   credit: { name: "Mridul Roy", url: "https://d4rkr0n1n.github.io" },
 };
@@ -44,7 +42,7 @@ export const founder = {
   role: "Founder & Community Director",
   /** Portrait in public/; empty hides it. */
   photo: "/founder/mugdha-roy.jpeg",
-  /** Founder's letter (docs/people.md). */
+  /** Founder's letter (docs/PEOPLE.md). */
   note: [
     "FREKVNCY started with a simple thought — what if meeting people could feel a little more natural, meaningful, and real?",
     "I wanted to create a space where people could come as they are, discover new experiences, share music, express themselves, and connect without the pressure of fitting in.",

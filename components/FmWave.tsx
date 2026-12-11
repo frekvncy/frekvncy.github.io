@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { waves } from "@/lib/fm";
 import { signal } from "@/lib/site";
 
 /**
@@ -95,12 +96,8 @@ export default function FmWave() {
       // Carrier wavelength ~30px; the message runs 9× slower.
       const fc = Math.max(8, span / 30);
       const fm = fc / 9;
-      // Message m = cos(·); the FM phase uses its integral β·sin(·), so the
-      // carrier bunches tightest exactly where the message peaks.
-      const message = (u: number) => Math.cos(TAU * fm * u - phase);
-      const carrier = (u: number) => Math.sin(TAU * fc * u - phase * 9);
-      const fmSignal = (u: number) =>
-        Math.sin(TAU * fc * u - phase * 9 + beta * Math.sin(TAU * fm * u - phase));
+      // The carrier bunches tightest where the message peaks (see lib/fm.ts).
+      const { message, carrier, fmSignal } = waves({ fc, fm, beta, phase });
 
       if (!wide) {
         // Narrow screens: the traces cross both ink and red, so give them an

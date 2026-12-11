@@ -49,7 +49,7 @@ PEOPLE OVER SCREENS / MUSIC WITHOUT BOUNDARIES / STRANGERS TO STORIES / CREATIVE
 - **Intro:** House parties, underground sounds, creative sessions and community-led experiences. Filter by upcoming or past, then select an event to open its case file.
 - **Empty state:** No events in this section just yet. Keep an eye on this space.
 - **Dialog, no photos:** Photographs and recaps from this night will be added here.
-- Events: see [events.md](events.md).
+- Events: see [EVENTS.md](EVENTS.md).
 
 ## 02 / The idea — `#about`
 
@@ -67,14 +67,14 @@ PEOPLE OVER SCREENS / MUSIC WITHOUT BOUNDARIES / STRANGERS TO STORIES / CREATIVE
 ## 03 / A note from the founder — `#founder`
 
 - **Heading:** THE PERSON BEHIND THE FREKVNCY.
-- **Letter:** opens "FREKVNCY started with a simple thought — what if meeting people could feel a little more natural, meaningful, and real?" and signs off "With love, Mugdha Roy". The full text is in [people.md](people.md#founders-letter).
+- **Letter:** opens "FREKVNCY started with a simple thought — what if meeting people could feel a little more natural, meaningful, and real?" and signs off "With love, Mugdha Roy". The full text is in [PEOPLE.md](PEOPLE.md#founders-letter).
 - **Closing quote:** "I didn't want to build another party page…"
 
 ## 04 / The people making it happen — `#team`
 
 - **Heading:** A SMALL TEAM. BIG FREKVNCY.
 - **Intro:** Different strengths, one shared idea: building a community that feels better experienced offline.
-- Team cards: see [people.md](people.md#team).
+- Team cards: see [PEOPLE.md](PEOPLE.md#team).
 - **Footnote:** BUILT BY PEOPLE. POWERED BY CONNECTION.
 
 ## 05 / Open to good ideas — `#collaborate`
@@ -86,8 +86,8 @@ PEOPLE OVER SCREENS / MUSIC WITHOUT BOUNDARIES / STRANGERS TO STORIES / CREATIVE
   - Name (required), Email (required), Phone / WhatsApp (optional)
   - Enquiry type (required): Brand collaboration · Sponsorship · Artist / DJ collaboration · Venue partnership · Creator / influencer collaboration · Community / volunteer · Other
   - Brand / organization (optional), Message (required)
-  - Submit: SEND TO FREKVNCY ↗
-  - How submission works: see [configuration.md](configuration.md#collaboration-form).
+  - Button: COMPOSE EMAIL ↗. Help text: "Opens your email app with your enquiry ready to send to frekvncy@gmail.com."
+  - How submission works: see [CONFIGURATION.md](CONFIGURATION.md#collaboration-form).
 
 ## 06 / Say hello — `#contact`
 
