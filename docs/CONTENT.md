@@ -93,7 +93,7 @@ PEOPLE OVER SCREENS / MUSIC WITHOUT BOUNDARIES / STRANGERS TO STORIES / CREATIVE
 
 - **Heading:** STAY IN THE LOOP.
 - **Text:** General questions, event enquiries or just a note—our inbox is open.
-- **Details:** FREKVNCY · LUCKNOW, INDIA · `frekvncy@gmail.com` · Instagram (shown once the URL is set)
+- **Details:** FREKVNCY · LUCKNOW, INDIA · `frekvncy@gmail.com` · [Instagram](https://www.instagram.com/frekvncy/)
 
 ## Footer
 

@@ -7,14 +7,14 @@ export const site = {
   name: "FREKVNCY",
   location: "Lucknow, India",
   contactEmail: "frekvncy@gmail.com",
-  instagramUrl: "",   // empty → Instagram link hidden
+  instagramUrl: "https://www.instagram.com/frekvncy/",   // empty → Instagram link hidden
 };
 ```
 
 ## Contact
 
 - **Email:** `frekvncy@gmail.com`
-- **Instagram:** not set yet; the link stays hidden until `instagramUrl` is set.
+- **Instagram:** [@frekvncy](https://www.instagram.com/frekvncy/) (the link is hidden if `instagramUrl` is empty)
 - **Location:** Lucknow, India
 
 ## Collaboration form
@@ -46,7 +46,7 @@ Brand / organization: …    (only if filled in)
 ## Open items before launch
 
 - [x] Founder portrait added (`public/founder/mugdha-roy.jpeg`).
-- [ ] Set the real Instagram URL (`site.instagramUrl`).
+- [x] Set the real Instagram URL (`site.instagramUrl`).
 - [x] Contact email set to `frekvncy@gmail.com`.
 - [x] Sections numbered 01–06.
 - [x] Event Studio retired (it only saved to one browser).
