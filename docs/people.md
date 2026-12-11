@@ -7,13 +7,21 @@
 - **Portrait:** `public/founder/mugdha-roy.jpeg` (set as `founder.photo` in `lib/site.ts`). Caption: *MUGDHA ROY / THE PERSON BEHIND THE FREKVNCY*. Alt text: *Mugdha Roy, founder of FREKVNCY*. To replace it, overwrite the file, or change the path in `lib/site.ts`.
 - **Section heading:** THE PERSON BEHIND THE FREKVNCY.
 
-### Founder's note
+### Founder's letter
 
-> FREKVNCY started with a simple thought: what if meeting new people didn't have to mean going to another ordinary club or scrolling through another social platform?
+> FREKVNCY started with a simple thought — what if meeting people could feel a little more natural, meaningful, and real?
 >
-> What if we could create something different? A space where people could meet organically, discover underground music, explore creative experiences and become part of something bigger.
+> I wanted to create a space where people could come as they are, discover new experiences, share music, express themselves, and connect without the pressure of fitting in.
 >
-> That thought became FREKVNCY. Today, we're building a culture around offline connections, underground music, house parties and experiences that bring different people together. The vision is to create something beyond conventional nightlife and eventually grow beyond Lucknow.
+> What started as a little idea has slowly become a community of beautiful people, shared moments, and memories I never imagined.
+>
+> I’m still learning, growing, and figuring things out along the way. But if FREKVNCY makes even a few people feel a little less alone and a little more connected, it means everything to me.
+>
+> With love,
+> **Mugdha Roy**
+> Founder & Community Director, FREKVNCY
+
+In code: `founder.note` (paragraphs) and `founder.signoff` in `lib/site.ts`.
 
 ### Pull quote
 
@@ -21,14 +29,14 @@
 >
 > — Mugdha Roy, Founder, FREKVNCY
 
-The Next.js site shows the full note and quote in its Founder section (`#founder`).
+On the site (`#founder`): heading and portrait on the left; the letter and sign-off on the right; the pull quote as a full-width closing strip below.
 
 ## Team
 
 | # | Name | Area | Card label | Card initials | Description |
 | --- | --- | --- | --- | --- | --- |
-| 01 | Aditya | Marketing | MARKETING & CREATIVE | A | Marketing, creative ideas and helping shape how FREKVNCY shows up and connects with its community. |
-| 02 | Arjun | Management | MANAGEMENT & OPERATIONS | AR | Management and operations, helping coordinate the moving parts behind our events and community. |
-| 03 | Shafaz | Visuals | VIDEO / EDITING / RECORDING | S | Video editing and recording, capturing the energy, people and moments that make each experience memorable. |
+| 01 | Aditya | Marketing | MARKETING & CREATIVE | AD | Marketing, creative ideas and helping shape how FREKVNCY shows up and connects with its community. |
+| 02 | Shafaj | Visuals | VIDEO / EDITING / RECORDING | SH | Video editing and recording, capturing the energy, people and moments that make each experience memorable. |
+| 03 | Arjun | Management | MANAGEMENT & OPERATIONS | AR | Management and operations, helping coordinate the moving parts behind our events and community. |
 
-On the Next.js site the team appears as cards in `#team`, from `team` in `lib/site.ts`. To add a member, add an entry there and in this table.
+On the Next.js site the team appears as cards in `#team`, from `team` in `lib/site.ts`. Cards appear in array order. Numbers (01, 02, …) and header colours (lime, purple, red) follow that order. To add or reorder members, change the array and this table.

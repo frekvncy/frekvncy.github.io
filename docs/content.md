@@ -67,7 +67,8 @@ PEOPLE OVER SCREENS / MUSIC WITHOUT BOUNDARIES / STRANGERS TO STORIES / CREATIVE
 ## 03 / A note from the founder — `#founder`
 
 - **Heading:** THE PERSON BEHIND THE FREKVNCY.
-- Portrait, note and quote: see [people.md](people.md#founder).
+- **Letter:** opens "FREKVNCY started with a simple thought — what if meeting people could feel a little more natural, meaningful, and real?" and signs off "With love, Mugdha Roy". The full text is in [people.md](people.md#founders-letter).
+- **Closing quote:** "I didn't want to build another party page…"
 
 ## 04 / The people making it happen — `#team`
 
@@ -97,6 +98,8 @@ PEOPLE OVER SCREENS / MUSIC WITHOUT BOUNDARIES / STRANGERS TO STORIES / CREATIVE
 ## Footer
 
 FREKVNCY · The city is better offline · © 2026 FREKVNCY · Lucknow, India · email · BACK TO TOP ↑
+
+Credit line below: **Made by Mridul Roy with ❤️**. The name links to https://d4rkr0n1n.github.io and opens in a new tab (`site.credit` in `lib/site.ts`).
 
 ---
 

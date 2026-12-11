@@ -58,7 +58,8 @@ The site uses system fonts only (`Arial, Helvetica, sans-serif`): nothing to loa
 | **Hero FM signal** | `components/FmWave.tsx`: a canvas behind the hero copy (`z-index:-1`, above the sunburst). Three stacked traces, each with an ink label tag such as `01 / MESSAGE — THE PEOPLE`. Message: ink 4px on wide screens, purple on narrow. Carrier: paper 2px. FM signal: lime 4px with a 4px hard offset shadow. **Wide (≥760px):** drawn straight onto the red sunburst, from 53–95% across and 42–93% down, below the headline's first line. **Narrow:** across the bottom of the hero (the hero gets 330px of bottom padding), inside an ink "scope" panel with a 3px paper border and 6px purple shadow. Pointer x anywhere in the hero sets the modulation index β (0.5–9), shown in a lime readout tag. The carrier bunches tightest where the message peaks (message = cos, FM phase = β·sin). Pauses off-screen; under reduced motion it draws a still frame that still responds to the pointer. |
 | **Values** | Three columns with a 3px ink top rule (on the lime About section) |
 | **Founder portrait** | 4:5 frame, 4px ink border, 8px purple shadow, −1.5° tilt, lime-on-ink caption tag |
-| **Quote** | Ink box with paper text, 6px red offset shadow, −1° tilt, lime uppercase citation |
+| **Founder letter** | Right column, centred against the portrait. The first paragraph is the lead (22px bold), the rest 18px. It ends with a sign-off below a 3px ink rule: "With love," in italic, the name in large purple italic weight 1000, and the role in small caps. |
+| **Quote** | Ink box with paper text, 6px red offset shadow, lime uppercase citation. In the Founder section it spans both columns as a closing strip (20–30px, −0.6° tilt). |
 | **Collab type row** | Grey-bordered row, uppercase 13px, lime ↗ on the right |
 | **Inputs** | Square corners, ink fill, 2px grey border that turns lime on focus |
 

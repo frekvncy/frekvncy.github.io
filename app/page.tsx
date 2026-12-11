@@ -103,18 +103,22 @@ export default function Home() {
                 <figcaption>{founder.name.toUpperCase()} / THE PERSON BEHIND THE FREKVNCY</figcaption>
               </figure>
             )}
-            <p className="meta">
-              {founder.name} · {founder.role} · {site.location}
-            </p>
           </div>
-          <div>
+          <div className="letter">
             {founder.note.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
-            <blockquote>
-              “{founder.quote}”<cite>— {founder.name}, Founder, FREKVNCY</cite>
-            </blockquote>
+            <div className="signoff">
+              <span>{founder.signoff}</span>
+              <strong>{founder.name}</strong>
+              <small>
+                {founder.role}, FREKVNCY · {site.location}
+              </small>
+            </div>
           </div>
+          <blockquote className="founder-quote">
+            “{founder.quote}”<cite>— {founder.name}, Founder, FREKVNCY</cite>
+          </blockquote>
         </section>
 
         <section className="section" id="team">
@@ -198,6 +202,13 @@ export default function Home() {
         <span>The city is better offline · © 2026 FREKVNCY · {site.location}</span>
         <a href={`mailto:${site.contactEmail}`}>{site.contactEmail.toUpperCase()} ↗</a>
         <a href="#">BACK TO TOP ↑</a>
+        <p className="credit">
+          Made by{" "}
+          <a href={site.credit.url} target="_blank" rel="noopener noreferrer">
+            {site.credit.name}
+          </a>{" "}
+          with <span aria-label="love">❤️</span>
+        </p>
       </footer>
     </>
   );
