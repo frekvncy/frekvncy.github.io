@@ -8,7 +8,7 @@ export const site = {
   location: "Lucknow, India",
   contactEmail: "frekvncy@gmail.com",
   /** Leave empty until the real profile URL is known; the link is hidden while empty. */
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/frekvncy/",
   /** Site credit in the footer. */
   credit: { name: "Mridul Roy", url: "https://d4rkr0n1n.github.io" },
 };
